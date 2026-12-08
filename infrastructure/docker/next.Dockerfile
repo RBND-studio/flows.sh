@@ -1,9 +1,9 @@
-FROM node:24 AS base
+FROM node:26 AS base
 
 FROM base AS builder
 # Set working directory
 WORKDIR /app
-RUN yarn global add turbo
+RUN npm install -g turbo
 COPY . .
 ARG APP
 RUN turbo prune ${APP} --docker
@@ -20,7 +20,7 @@ COPY --from=builder /app/out/pnpm-lock.yaml .
 COPY --from=builder /app/out/full/ .
 
 
-RUN corepack enable pnpm
+RUN npm install -g corepack && corepack enable pnpm
 RUN pnpm install --frozen-lockfile
 
 
@@ -28,7 +28,7 @@ RUN pnpm install --frozen-lockfile
 ARG APP
 RUN pnpm turbo run build --filter=${APP}...
 
-FROM node:24-slim AS runner
+FROM node:26-slim AS runner
 RUN apt-get -y update && apt-get install -y libpq5 libjemalloc2 --no-install-recommends
 
 # glibc malloc fragments under sharp (next/image) and never returns the memory to the OS, use jemalloc instead

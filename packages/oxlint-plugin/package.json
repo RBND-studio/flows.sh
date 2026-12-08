@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@oxlint/plugins": "^1.94.0",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.11",
     "oxlint": "^1.94.0",
     "tsconfig": "workspace:*",
     "typescript": "6.0.3"

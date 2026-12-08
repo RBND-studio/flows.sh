@@ -1,4 +1,4 @@
-FROM node:24 AS base
+FROM node:26 AS base
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -6,7 +6,7 @@ WORKDIR /app
 
 # Install dependencies based on the preferred package manager
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* .npmrc* ./
-RUN corepack enable pnpm
+RUN npm install -g corepack && corepack enable pnpm
 RUN pnpm install
 
 
@@ -25,7 +25,7 @@ RUN npm run build
 
 
 # Production image, copy all the files and run next
-FROM node:24-slim AS runner
+FROM node:26-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
