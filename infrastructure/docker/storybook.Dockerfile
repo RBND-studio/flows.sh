@@ -1,9 +1,9 @@
-FROM node:24-slim AS base
+FROM node:26-slim AS base
 
 FROM base AS builder
 WORKDIR /app
 
-RUN yarn global add turbo
+RUN npm install -g turbo
 COPY . .
 RUN turbo prune ui --docker
 
@@ -19,7 +19,7 @@ COPY --from=builder /app/out/pnpm-lock.yaml .
 COPY --from=builder /app/out/full/ .
 
 
-RUN corepack enable pnpm
+RUN npm install -g corepack && corepack enable pnpm
 RUN pnpm install --frozen-lockfile
 
 RUN pnpm --filter ui storybook:build
