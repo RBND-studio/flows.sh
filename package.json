@@ -8,6 +8,8 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "test": "turbo run test",
     "test:svgs": "node packages/icons/scripts/optimize-svgs.mjs --check",
     "tsc": "turbo run tsc",
