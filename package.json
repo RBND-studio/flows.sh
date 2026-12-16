@@ -8,6 +8,8 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "test": "turbo run test",
     "test:svgs": "node packages/icons/scripts/optimize-svgs.mjs --check",
     "tsc": "turbo run tsc",
@@ -29,16 +31,16 @@
     "lint:md": "pnpm markdownlint '**/*.mdx' '**/*.md'"
   },
   "devDependencies": {
-    "cspell": "^10.5.2",
+    "cspell": "^10.7.0",
     "husky": "^9.1.7",
     "markdownlint-cli": "^0.50.1",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2008",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "tsconfig": "workspace:*",
-    "turbo": "^2.11.13"
+    "turbo": "^2.11.14"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "^26"
   }
