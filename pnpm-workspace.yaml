@@ -6,6 +6,17 @@ engineStrict: true
 minimumReleaseAge: 2880
 minimumReleaseAgeExclude:
   - "@fastify/middie@9.3.10"
+  - "@next/env@16.5.2"
+  - "@next/mdx@16.5.2"
+  - "@next/swc-darwin-arm64@16.5.2"
+  - "@next/swc-darwin-x64@16.5.2"
+  - "@next/swc-linux-arm64-gnu@16.5.2"
+  - "@next/swc-linux-arm64-musl@16.5.2"
+  - "@next/swc-linux-x64-gnu@16.5.2"
+  - "@next/swc-linux-x64-musl@16.5.2"
+  - "@next/swc-win32-arm64-msvc@16.5.2"
+  - "@next/swc-win32-x64-msvc@16.5.2"
+  - next@16.5.2
 
 overrides:
   ajv@>=7.0.0-alpha.0 <8.18.0: ">=8.18.0"
